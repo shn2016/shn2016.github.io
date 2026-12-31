@@ -80,8 +80,7 @@
     letter-spacing: -0.06em;
   }
 
-  .wordmark img { transition: transform 400ms ease-out; }
-  .wordmark:hover img { transform: rotate(60deg); }
+  .wordmark:hover { color: var(--color-accent); }
 
   .masthead nav {
     gap: clamp(1.25rem, 3vw, 2.6rem);
