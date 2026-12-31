@@ -7,6 +7,7 @@ export function cn(...inputs: ClassValue[]) {
 
 export function formatDate(date: string) {
   return new Intl.DateTimeFormat("en-AU", {
+    timeZone: "UTC",
     day: "numeric",
     month: "short",
     year: "numeric"

@@ -1,36 +1,25 @@
-import { Section } from "@/components/layout/Section";
+import Image from "next/image";
+import Link from "next/link";
 
 export function About() {
   return (
-    <Section eyebrow="About" id="about" title="A calm, durable approach to software.">
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(16rem,0.85fr)]">
-        <div className="surface-card space-y-6 p-8">
-          <p className="type-lead text-primary/84">
-            I&apos;m a Melbourne-based software engineer who likes building things that
-            are both technically reliable and productively useful.
-          </p>
-          <p className="type-body">
-            Since moving to Melbourne in 2015, I&apos;ve worked across web applications,
-            integration layers, internal platforms, and customer-facing experiences in
-            very different business contexts.
-          </p>
-          <p className="type-body">
-            What keeps compounding for me is the overlap between good engineering
-            judgment, clear product framing, and a steady bias toward systems that stay
-            understandable as they grow.
-          </p>
-        </div>
-
-        <div className="surface-card-muted p-6">
-          <p className="type-label">Biases</p>
-          <ul className="mt-4 space-y-3">
-            <li className="type-body">Reliability before cleverness</li>
-            <li className="type-body">Interfaces that stay readable under pressure</li>
-            <li className="type-body">BFF boundaries that simplify the frontend</li>
-            <li className="type-body">Product ideas grounded in real usage</li>
-          </ul>
-        </div>
+    <section id="about" className="profile-section">
+      <div className="profile-copy">
+        <h2>About me</h2>
+        <p>
+          Since moving to Melbourne in 2015, I’ve worked on e-commerce sites,
+          internal platforms and the APIs that connect them.
+        </p>
+        <p id="focus">
+          I specialise in{" "}
+          <Link href="/blog/on-bff-boundaries-and-reliable-checkout-systems">
+            checkout architecture
+          </Link>
+          , defining how the frontend and backend manage payment state and
+          recover from failures.
+        </p>
       </div>
-    </Section>
+      <Image src="/cafe.webp" width={960} height={640} alt="" />
+    </section>
   );
 }

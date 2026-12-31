@@ -6,6 +6,7 @@ export default defineConfig([
   ...nextVitals,
   ...nextTypescript,
   globalIgnores([
+    ".agents/skills/**",
     ".next/**",
     "out/**",
     "build/**",
@@ -13,7 +14,6 @@ export default defineConfig([
     "next-env.d.ts",
     "eslint.config.mjs",
     "next.config.mjs",
-    "postcss.config.mjs",
-    "tailwind.config.ts"
+    "postcss.config.mjs"
   ])
 ]);

@@ -1,35 +1,29 @@
 import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { BlogPost } from "@/lib/blog";
-import { BlogCard } from "@/components/blog/BlogCard";
-import { Section } from "@/components/layout/Section";
+import { formatDate } from "@/lib/utils";
 
-type WritingPreviewProps = {
-  posts: BlogPost[];
-};
-
-export function WritingPreview({ posts }: WritingPreviewProps) {
-  const [featuredPost, ...supportingPosts] = posts;
-
+export function WritingPreview({ posts }: { posts: BlogPost[] }) {
   return (
-    <Section
-      eyebrow="Writing"
-      id="writing"
-      title="Recent writing, with clearer signal."
-    >
-      <div className="space-y-6">
-        <div className="grid gap-5 xl:grid-cols-[minmax(0,1.2fr)_minmax(18rem,0.8fr)]">
-          {featuredPost ? <BlogCard post={featuredPost} variant="featured" /> : null}
-          <div className="grid gap-5">
-            {supportingPosts.map((post) => (
-              <BlogCard key={post.slug} post={post} variant="compact" />
-            ))}
-          </div>
-        </div>
-        <Link className="button-secondary inline-flex items-center gap-2" href="/blog">
-          See all posts
-          <span aria-hidden="true">→</span>
+    <section id="writing">
+      <div className="section-heading">
+        <h2>Recent writing</h2>
+        <Link className="text-link" href="/blog">
+          All posts <ArrowRight size={18} aria-hidden />
         </Link>
       </div>
-    </Section>
+      <ul>
+        {posts.map((post) => (
+          <li key={post.slug}>
+            <Link className="post-row" href={`/blog/${post.slug}`}>
+              <time dateTime={post.date}>{formatDate(post.date)}</time>
+              <span className="post-title">{post.title}</span>
+              <span className="post-category">{post.category}</span>
+              <ArrowUpRight size={21} strokeWidth={1.7} aria-hidden />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

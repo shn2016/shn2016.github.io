@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 
 export const siteConfig = {
   name: "Kai Gao",
-  title: "Kai Gao | Writing-first Personal Site",
+  title: "Kai Gao | Software Engineer in Melbourne",
   url: "https://kaig.dev",
   description:
-    "Kai Gao is a Melbourne-based software engineer writing about frontend systems, BFF architecture, payments, AI-native products, and solo software businesses.",
-  email: "mailto:hello@kaig.dev",
+    "Kai Gao is a software engineer in Melbourne, Australia. He writes about web development, payments and his experiments with AI.",
+  email: "kaigao.dev@gmail.com",
   github: "https://github.com/shn2016",
   linkedin: "https://www.linkedin.com/in/kaig-dev/"
 };

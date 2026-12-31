@@ -4,14 +4,9 @@ Static personal website rebuild for [kaig.dev](https://kaig.dev), built with Nex
 
 ## Overview
 
-This site is intentionally writing-first. It keeps the calm dark navy / teal feel of the older portfolio, but shifts the structure toward:
+The homepage introduces Kai and links to recent writing, About and Lab. The blog lives in `content/blog` as static MDX files. It covers web development, payments and experiments with AI.
 
-- engineering depth
-- AI and product thinking
-- future solo software businesses
-- blog-driven credibility
-
-The homepage is a single long-form landing page with sections for Hero, About, Focus / Now, Writing Preview, Lab, and Footer. The blog lives in `content/blog` as static MDX files.
+The homepage illustrations are in `public`. The site uses shared styles in `src/styles` and local DM Sans and Newsreader fonts. Font licenses are included in `src/app/fonts`.
 
 ## Tech Stack
 

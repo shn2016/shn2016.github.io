@@ -1,38 +1,24 @@
-import { Section } from "@/components/layout/Section";
-
-const themes = ["AI-assisted workflows", "Developer tools", "Practical consumer products"];
+import Image from "next/image";
+import Link from "next/link";
 
 export function Lab() {
   return (
-    <Section
-      eyebrow="Lab"
-      id="lab"
-      title="Ideas before they become products."
-    >
-      <div className="surface-card relative overflow-hidden p-8">
-        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/70 to-transparent" />
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
-          <div className="space-y-5">
-            <p className="type-lead text-primary/90">
-              Nothing public yet. I&apos;m currently exploring ideas around AI-assisted
-              workflows, developer tools, and practical consumer products.
-            </p>
-          </div>
-          <div className="surface-card-muted p-5">
-            <p className="type-label">Coming into focus</p>
-            <ul className="mt-4 space-y-3">
-              {themes.map((theme) => (
-                <li className="type-ui flex items-center justify-between gap-3" key={theme}>
-                  <span>{theme}</span>
-                  <span className="pill px-2 py-0.5 text-[0.72rem]">
-                    soon
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+    <section id="lab" className="profile-section">
+      <div className="profile-copy">
+        <h2>Lab</h2>
+        <p>
+          I’m exploring ideas for small developer tools. How much of a tool
+          do I need to build before I can tell whether I’d use it myself?
+        </p>
+        <p>
+          I’ve been experimenting with{" "}
+          <Link href="/blog/using-ai-to-shorten-product-feedback-loops">
+            AI-assisted prototyping
+          </Link>{" "}
+          to try out different interfaces and compare how they handle the same task.
+        </p>
       </div>
-    </Section>
+      <Image src="/workbench.webp" width={840} height={560} alt="" />
+    </section>
   );
 }

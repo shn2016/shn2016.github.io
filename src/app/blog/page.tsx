@@ -8,25 +8,10 @@ export const metadata = createMetadata({
 });
 
 export default function BlogIndexPage() {
-  const posts = getPublishedPosts();
-  const categories = getAllCategories();
-
   return (
-    <section className="py-16 sm:py-20">
-      <div className="max-w-3xl space-y-5">
-        <p className="eyebrow">Writing</p>
-        <h1 className="type-page-title">
-          Notes on systems, products, and what becomes worth building.
-        </h1>
-        <p className="type-lead max-w-2xl text-soft">
-          Published MDX posts, ordered by date, with category filters for browsing the
-          subjects I keep coming back to.
-        </p>
-      </div>
-
-      <div className="section-shell mt-12">
-        <CategoryFilter categories={categories} posts={posts} />
-      </div>
+    <section className="archive">
+      <h1>Writing</h1>
+      <CategoryFilter categories={getAllCategories()} posts={getPublishedPosts()} />
     </section>
   );
 }

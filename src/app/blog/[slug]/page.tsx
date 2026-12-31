@@ -1,3 +1,4 @@
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { notFound } from "next/navigation";
@@ -59,34 +60,27 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   }
 
   return (
-    <article className="py-16 sm:py-20">
-      <Link className="link-subtle" href="/blog">
-        ← Back to writing
+    <article className="reading-column post">
+      <Link className="text-link" href="/blog">
+        <ArrowLeft size={18} aria-hidden /> All writing
       </Link>
 
-      <header className="mt-8 max-w-3xl space-y-5">
+      <header>
         <div className="meta-row">
-          <span className="pill border-accent/20 text-accent">{post.category}</span>
-          <span>{formatDate(post.date)}</span>
-          <span aria-hidden="true">/</span>
+          <span>{post.category}</span>
+          <time dateTime={post.date}>{formatDate(post.date)}</time>
           <span>{post.readingTime}</span>
         </div>
-        <h1 className="type-page-title">{post.title}</h1>
-        <p className="type-lead max-w-2xl text-soft">{post.description}</p>
-        <div className="flex flex-wrap gap-2">
-          {post.tags.map((tag) => (
-            <span className="pill" key={tag}>
-              #{tag}
-            </span>
-          ))}
-        </div>
+        <h1>{post.title}</h1>
+        <p>{post.description}</p>
       </header>
 
-      <div className="section-shell mt-12">
-        <div className="prose-kaig">
-          <MDXRemote components={mdxComponents} source={post.content} />
-        </div>
+      <div className="prose-kaig">
+        <MDXRemote components={mdxComponents} source={post.content} />
       </div>
+      <footer className="flex flex-wrap gap-x-4 gap-y-2 pt-10 text-sm text-soft">
+        {post.tags.map((tag) => <span key={tag}>#{tag}</span>)}
+      </footer>
     </article>
   );
 }
